@@ -34,3 +34,5 @@ OR...
 2. **Break flush, observe silence.** Comment out `producer.flush()`, run the producer a few times, then read the log with the console consumer from section 5. Some or all orders never arrived. You'll never forget what flush does again.
 
 3. **Split the work.** Give the topic a second partition (delete the topic and let it auto-create with more partitions, or create it explicitly with `kafka-topics --create --partitions 2`), then run two trackers with the same `group.id` and produce several orders. Watch Kafka divide the partitions between the two consumers — parallelism, live.
+
+> Remember, we're working **inside** a Docker container, so we need to use `docker exec` and then specify which container we want to run commands within and where it lives on our local network
