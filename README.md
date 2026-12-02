@@ -4,6 +4,15 @@ Setup Steps:
 
 `python3 pip install confluent-kafka`
 
+If you have an issue with pip3, set up a virtual env:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install confluent-kafka
+python3 producer.py
+```
+
 Run the Producer: `python3 producer.py`
 
 Run the Consumer: `python3 tracker.py`
