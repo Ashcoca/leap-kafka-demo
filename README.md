@@ -36,3 +36,33 @@ OR...
 3. **Split the work.** Give the topic a second partition (delete the topic and let it auto-create with more partitions, or create it explicitly with `kafka-topics --create --partitions 2`), then run two trackers with the same `group.id` and produce several orders. Watch Kafka divide the partitions between the two consumers — parallelism, live.
 
 > Remember, we're working **inside** a Docker container, so we need to use `docker exec` and then specify which container we want to run commands within and where it lives on our local network
+
+A. Recreate the topic with two partitions (one terminal):
+
+```
+docker exec kafka kafka-topics --bootstrap-server localhost:9092 --delete --topic orders
+```
+
+Wait a few seconds, then:
+
+```
+docker exec kafka kafka-topics --bootstrap-server localhost:9092 --create --topic orders --partitions 2 --replication-factor 1
+```
+
+Note: you can't change an auto-created topic's partition count without this delete-and-recreate, and deleting drops the messages that were in it. 
+
+B. Run two consumers in the same group (two separate terminal windows, so you can watch side by side):
+
+```
+docker exec kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic orders --group shop-team --from-beginning
+```
+
+Run that exact same command in the second window too. The `--group shop-team` basically means two consumers sharing one group id is the consumer group and Kafka will hand partition 0 to one and partition 1 to the other. The `--from-beginning` only applies the first time each consumer joins; after that the group's committed offsets take over.
+
+C. Produce (third terminal, or your existing python3 producer.py):
+
+```
+docker exec kafka kafka-console-producer --bootstrap-server localhost:9092 --topic orders
+```
+
+Produce a few orders. They'll alternate between the two consumer windows (the split is per message, round-robin since we didn't set up keys).
