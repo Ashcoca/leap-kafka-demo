@@ -1,4 +1,4 @@
-Steps to Replicate:
+Setup Steps:
 
 `pip3 install confluent-kafka`
 
