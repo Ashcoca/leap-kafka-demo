@@ -4,12 +4,15 @@ Steps to Replicate:
 
 `python3 pip install confluent-kafka`
 
-Run the Producer:
-`python3 producer.py`
+Run the Producer: `python3 producer.py`
 
+Run the Consumer: `python3 tracker.py`
 
-`docker exec kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic orders --from-beginning`
+See all logged orders inside running Docker container:
 
+```
+docker exec kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic orders --from-beginning
+```
 
 ## Exercise
 
