@@ -13,7 +13,7 @@ Run the Producer:
 
 ## Exercise
 
-Either go to Leap-Engineering and do Kafka - Module 5 Lab - Hands-on: Standing Up Kafka & Producing/Consuming Messages
+Either go to Leap-Engineering and do Kafka - **Module 5 Lab - Hands-on: Standing Up Kafka & Producing/Consuming Messages**
 
 OR...
 
