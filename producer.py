@@ -21,9 +21,9 @@ def delivery_report(err, msg):
 
 order = {
     "order_id": str(uuid.uuid4()),
-    "user": "lara",
-    "item": "frozen yogurt",
-    "quantity": 10
+    "user": "karan",
+    "item": "dumplings",
+    "quantity": 5
 }
 
 # This turns the order into text (bytes) because Kafka doesn't accept python objects

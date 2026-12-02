@@ -6,3 +6,6 @@ Steps to Replicate:
 
 Run the Producer:
 `python3 producer.py`
+
+
+`docker exec kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic orders --from-beginning`
