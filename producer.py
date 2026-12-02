@@ -1,13 +1,16 @@
 import json
 import uuid
 
+# We did pip install confluent_kafka to get the confluent_kafka module
 from confluent_kafka import Producer
 
 producer_config = {
     "bootstrap.servers": "localhost:9092"
 }
 
-producer = Producer(producer_config)
+# Createes producer instance with the configuration we just created
+producer = Producer(producer_config) 
+
 
 def delivery_report(err, msg):
     if err:
@@ -23,6 +26,7 @@ order = {
     "quantity": 10
 }
 
+# This turns the order into text (bytes) because Kafka doesn't accept python objects
 value = json.dumps(order).encode("utf-8")
 
 producer.produce(
@@ -30,5 +34,6 @@ producer.produce(
     value=value,
     callback=delivery_report
 )
-
+# The flush() method ensures that all messages in the producer's buffer are sent to the 
+# Kafka broker before the program exits. This is important because the produce() method is asynchronous, meaning it returns immediately and does not wait for the message to be sent. By calling flush(), we ensure that all messages are delivered before the program terminates.
 producer.flush()

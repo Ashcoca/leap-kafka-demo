@@ -3,17 +3,23 @@ services:
     image: confluentinc/cp-kafka:7.8.3
     container_name: kafka
     ports:
+    # Mapping ports from docker container to laptop port
       - "9092:9092"
 
+    # Need to set environment for our specific configuration 
     environment:
       KAFKA_KRAFT_MODE: 'true'
 
       CLUSTER_ID: '1L6g7nGhU-eAKfL--X25wo'
+      # Brokers number within the cluster
       KAFKA_NODE_ID: 1
 
+      # The following environment variables are required for KRaft mode
+      # Services needed for our Kafka cluster to run properly (broker, controller controls broker bookkeeping)
       KAFKA_PROCESS_ROLES: broker,controller
+
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1 
 
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
@@ -24,5 +30,7 @@ services:
     volumes:
       - kafka_kraft:/var/lib/kafka/data
 
+# Standard docker stuff, any named volumes will be created automatically if they don't exist
+# This will help data persist even if the container is removed and recreated
 volumes:
   kafka_kraft:
